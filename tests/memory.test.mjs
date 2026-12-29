@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const memory = await readFile(new URL('../MEMORY.md', import.meta.url), 'utf8');
-const rules = [...memory.matchAll(/^## Rule \d+\s*\nRule: (.+)\nWhy: (.+)\nLearned in: (.+)$/gm)];
+const rules = [...memory.matchAll(/^## Rule \d+\s*\r?\nRule: (.+)\r?\nWhy: (.+)\r?\nLearned in: (.+)\r?$/gm)];
 
 test('MEMORY.md contains rules with Why and Learned in', () => {
   assert.ok(rules.length > 0, 'expected at least one rule');
