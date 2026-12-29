@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Teaching Repo</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172b27; background: #f3f5ef; }
+    body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; }
+    header { border-bottom: 1px solid #cbd5ca; padding-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.05em; }
+    header p { color: #52655e; margin-bottom: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0 2.5rem; }
+    .stat, li { background: white; border: 1px solid #dce3d9; border-radius: 12px; padding: 1rem 1.25rem; }
+    .stat strong { display: block; font-size: 2rem; line-height: 1.2; color: #176b53; }
+    .stat span, small { color: #52655e; }
+    ol { display: grid; gap: .75rem; padding-left: 1.5rem; }
+    li { padding-left: 1.5rem; }
+    li h3 { margin: 0 0 .5rem; font-size: 1rem; }
+    li p { margin: .35rem 0; }
+    footer { color: #52655e; font-size: .9rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Self-Teaching Repo</h1>
+    <p>Each run leaves the next one a little wiser.</p>
+  </header>
+  <main>
+    <section class="stats" aria-label="Learning summary">
+      <div class="stat"><strong id="rule-count">0</strong><span>learned rules</span></div>
+      <div class="stat"><strong id="correction-count">0</strong><span>corrections recorded across runs</span></div>
+    </section>
+    <section>
+      <h2>Repo memory</h2>
+      <ol id="rules"></ol>
+    </section>
+    <section>
+      <h2>Corrections by run</h2>
+      <ul id="runs"></ul>
+    </section>
+  </main>
+  <footer>Update <code>MEMORY.md</code> and <code>dashboard/data.js</code> in the same change.</footer>
+  <script src="data.js"></script>
+  <script>
+    const memory = window.repoMemory;
+    document.querySelector('#rule-count').textContent = memory.rules.length;
+    document.querySelector('#correction-count').textContent = memory.runs.reduce((sum, run) => sum + run.corrections, 0);
+    for (const rule of memory.rules) {
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      title.textContent = rule.rule;
+      item.append(title);
+      for (const [label, value] of [['Why', rule.why], ['Learned in', rule.learnedIn]]) {
+        const detail = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}: `;
+        detail.append(strong, document.createTextNode(value));
+        item.append(detail);
+      }
+      document.querySelector('#rules').append(item);
+    }
+    for (const run of memory.runs) {
+      const item = document.createElement('li');
+      item.textContent = `${run.name}: ${run.corrections} correction${run.corrections === 1 ? '' : 's'}`;
+      document.querySelector('#runs').append(item);
+    }
+  </script>
+</body>
+</html>
