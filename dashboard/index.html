@@ -44,7 +44,7 @@
   <script src="data.js"></script>
   <script>
     const memory = window.repoMemory;
-    document.querySelector('#rule-count').textContent = memory.rules.length;
+    document.querySelector('#rule-count').textContent = Math.max(memory.rules.length, ...memory.runs.map(run => run.learnedRules || 0));
     document.querySelector('#correction-count').textContent = memory.runs.reduce((sum, run) => sum + run.corrections, 0);
     for (const rule of memory.rules) {
       const item = document.createElement('li');
@@ -62,7 +62,7 @@
     }
     for (const run of memory.runs) {
       const item = document.createElement('li');
-      item.textContent = `${run.name}: ${run.corrections} correction${run.corrections === 1 ? '' : 's'}`;
+      item.textContent = `${run.name}: ${run.corrections} correction${run.corrections === 1 ? '' : 's'} · ${run.learnedRules} learned rules`;
       document.querySelector('#runs').append(item);
     }
   </script>
